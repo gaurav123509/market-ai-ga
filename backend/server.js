@@ -24,7 +24,7 @@ app.use(cors({
 app.use(express.json());
 app.use('/banners', express.static(path.join(__dirname, 'public', 'banners')));
 
-connectDB();
+await connectDB();
 
 app.use('/api/auth', authRoutes);
 app.use('/api/campaign', campaignRoutes);

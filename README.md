@@ -6,7 +6,7 @@ A scalable AI-powered marketing content generation platform with OTP-based authe
 
 - **Frontend:** React + Vite + Tailwind CSS
 - **Backend:** Node.js + Express
-- **Database:** MongoDB (Mongoose)
+- **Database:** SQLite (`better-sqlite3`)
 - **Auth:** JWT + Nodemailer (OTP verification)
 - **AI Models:** OpenAI GPT-4 + Google Gemini
 
@@ -27,7 +27,7 @@ A scalable AI-powered marketing content generation platform with OTP-based authe
 │   ├── config/        # Database configuration
 │   ├── controllers/   # Route controllers
 │   ├── middleware/    # Auth middleware
-│   ├── models/        # Mongoose models
+│   ├── models/        # SQLite repository models
 │   ├── routes/        # API routes
 │   ├── services/      # AI services (OpenAI, Gemini, Email)
 │   ├── .env           # Environment variables
@@ -48,7 +48,7 @@ A scalable AI-powered marketing content generation platform with OTP-based authe
 ### Prerequisites
 
 - Node.js 18+
-- MongoDB installed locally or MongoDB Atlas account
+- SQLite installed or use `better-sqlite3` package
 - Gmail account (for OTP emails) or other SMTP provider
 - OpenAI API key
 - Google Gemini API key
@@ -63,8 +63,8 @@ npm install
 Create `.env` file in `/backend`:
 
 ```env
-PORT=5000
-MONGODB_URI=mongodb://localhost:27017/ai-marketing
+PORT=5001
+SQLITE_DB_PATH=./data/marketai.sqlite
 JWT_SECRET=your-super-secret-jwt-key
 
 # Gmail SMTP (use App Password, not regular password)
@@ -94,7 +94,7 @@ npm install
 Create `.env` file in `/frontend`:
 
 ```env
-VITE_API_URL=http://localhost:5000/api
+VITE_API_URL=http://localhost:5001
 ```
 
 Start the frontend:
@@ -138,3 +138,4 @@ npm run dev
     "sales": { "seo": "...", "instagram": "...", "linkedin": "...", "tags": [...] }
   }
 }
+```

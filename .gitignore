@@ -8,3 +8,7 @@ frontend/.env
 dist/
 .vercel/
 .mongodb-data/
+backend/data/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
